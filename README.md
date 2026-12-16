@@ -11,11 +11,9 @@
 
 ## Routing policies / 分流策略
 
-**EN.** `PROXY` uses the node selected in Shadowrocket. `GOOGLE-AI` defaults to `GOOGLE-AI-PRIMARY`, which checks Taiwan nodes first and falls back to LA in the order listed below. Node names must match exactly. Checks run every 60 seconds with a 5-second timeout. A successful gstatic probe does not verify Google AI access. Broader US fallback and manual selection remain available. `ACADEMIC` defaults to direct on Campus and proxy on Roaming. `BULK-DL` defaults to proxy and offers a direct option.
+**EN.** `PROXY` uses the node selected in Shadowrocket. `GOOGLE-AI` defaults to `GOOGLE-AI-PRIMARY`, which checks `USLA-A`, `美国LA-优化-GPT`, `美国LA-优化2-GPT` and `美国LA-优化3-GPT` every 60 seconds (5-second timeout). Keep USLA-A first in the subscription. Automatic failover requires at least two matching nodes. A successful gstatic probe does not verify Google AI access. Broader US fallback and manual selection remain available. `ACADEMIC` defaults to direct on Campus and proxy on Roaming. `BULK-DL` defaults to proxy and offers a direct option.
 
-**ZH.** `PROXY` 使用 Shadowrocket 中选中的节点。`GOOGLE-AI` 默认使用 `GOOGLE-AI-PRIMARY`，按下方顺序优先使用台湾节点，台湾节点均不可用时回退到洛杉矶。节点名称必须完全一致。每 60 秒检测一次，超时为 5 秒。gstatic 探测通过不代表 Google AI 可用。仍可选择更广的美国备用组或手动指定美国节点。`ACADEMIC` 在校园配置中默认直连，在漫游配置中默认走代理。`BULK-DL` 默认走代理，也可切换为直连。
-
-`台湾-优化2-GPT → 台湾-优化 → 台湾-优化3 → 美国USLA-A → 美国LA-优化-GPT → 美国LA-优化2-GPT → 美国LA-优化3-GPT`
+**ZH.** `PROXY` 使用 Shadowrocket 中选中的节点。`GOOGLE-AI` 默认使用 `GOOGLE-AI-PRIMARY`，每 60 秒检测 `USLA-A`、`美国LA-优化-GPT`、`美国LA-优化2-GPT` 和 `美国LA-优化3-GPT`，超时为 5 秒。请将 USLA-A 排在订阅中这些节点的首位。自动回退至少需要两个匹配节点。gstatic 探测通过不代表 Google AI 可用。仍可选择更广的美国备用组或手动指定美国节点。`ACADEMIC` 在校园配置中默认直连，在漫游配置中默认走代理。`BULK-DL` 默认走代理，也可切换为直连。
 
 **EN.** This repository contains no proxy credentials. Use nodes already configured in Shadowrocket.
 
